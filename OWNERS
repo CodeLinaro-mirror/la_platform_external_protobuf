@@ -1,3 +1,5 @@
 ccross@google.com
 colefaust@google.com
 krzysio@google.com
+
+include platform/system/core:main:/janitors/OWNERS #{LAST_RESORT_SUGGESTION}
