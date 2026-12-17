@@ -769,6 +769,12 @@ cc_test {
         "libprotobuf-cpp-full",
         "libprotobuf-cpp-lite",
     ],
+    // Package the vendor-variant protobuf libraries alongside the test so it
+    // still runs when the vendor partition does not preinstall them.
+    data_libs: [
+        "libprotobuf-cpp-full",
+        "libprotobuf-cpp-lite",
+    ],
     static_libs: [
         "absl_strings",
         "absl_strings_str_format",
