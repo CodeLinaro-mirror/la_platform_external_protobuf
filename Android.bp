@@ -67,6 +67,13 @@ cc_defaults {
 }
 
 cc_defaults {
+    name: "protobuf-suffix-defaults",
+    // This suffix must be updated when a new version is imported.
+    // It should match the "cpp" entry in version.json.
+    suffix: "-7.36.2",
+}
+
+cc_defaults {
     name: "protobuf-lite-availability-defaults",
 
     min_sdk_version: "29",
@@ -183,7 +190,10 @@ cc_library_static {
 // thread-local storage is enabled.
 cc_defaults {
     name: "libprotobuf-cpp-lite-tlsagnostic-defaults",
-    defaults: ["protobuf-cflags-defaults"],
+    defaults: [
+        "protobuf-cflags-defaults",
+        "protobuf-suffix-defaults",
+    ],
     srcs: [
         "src/google/protobuf/any_lite.cc",
         "src/google/protobuf/arena.cc",
@@ -231,10 +241,6 @@ cc_defaults {
             rtti: true,
         },
     },
-
-    // This suffix must be updated when a new version is imported.
-    // It should match the "cpp" entry in version.json.
-    suffix: "-7.36.2",
 }
 
 // Defaults for the lite library when thread-local storage is enabled.
@@ -477,7 +483,31 @@ cc_library {
     visibility: ["//visibility:public"],
     host_supported: true,
     device_supported: false,
-    defaults: ["libprotobuf-cpp-full-defaults"],
+    defaults: [
+        "protobuf-cflags-defaults",
+        "protobuf-suffix-defaults",
+    ],
+
+    shared: {
+        shared_libs: [
+            "libprotobuf-cpp-full",
+            "libz",
+        ],
+        export_shared_lib_headers: [
+            "libprotobuf-cpp-full",
+        ],
+    },
+    static: {
+        static_libs: [
+            "libprotobuf-cpp-full",
+        ],
+        shared_libs: [
+            "libz",
+        ],
+        export_static_lib_headers: [
+            "libprotobuf-cpp-full",
+        ],
+    },
 
     srcs: [
         "src/google/protobuf/compiler/code_generator.cc",
@@ -693,6 +723,7 @@ cc_library {
         "upb_generator/cmake",
     ],
     cflags: [
+        "-DHAVE_ZLIB=1",
         "-Wno-ignored-attributes",
         "-Wno-unused-private-field",
     ],
